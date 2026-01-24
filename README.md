@@ -1,368 +1,300 @@
 # ALang
 
-> A concept-oriented language that structures AI reasoning to prevent step omission
-
-**ALang** is an experimental language based on the **Concept-Oriented Programming (COP)** paradigm. It provides a structured conceptual framework that prevents AI systems from skipping reasoning steps.
+> A concept-oriented language for shaping AI reasoning
 
 ---
 
-## Quick Start
+## What is ALang?
 
-```alang
-@meta
-  Prioritize accuracy
-  Avoid unfounded speculation
+**ALang** is a domain-specific language based on **Concept-Oriented Programming (COP)**. It provides a declared reasoning structure that shapes how AI systems approach cognitive tasks.
 
-&code = Input.new(type="source_code")
+> In ALang, every construct exists to shape reasoning, not to enforce execution.
 
-&security = Analyze(&code, aspect="security")
-&performance = Analyze(&code, aspect="performance")
-&decision = Decide(based_on=[&security, &performance])
-
-Summarize(&decision)
-```
-
-When using the above ALang code with an LLM prompt:
-- **Analyze** must be performed twice (security, performance)
-- **Decide** must be based on both analysis results
-- **No step may be omitted**
+ALang is not a programming language. It is a **reasoning specification language**—a way to declare what cognitive steps should be traversed, making omissions and deviations observable rather than silent.
 
 ---
 
-## Why ALang?
+## Purpose
 
-### The Problem
+ALang exists to make reasoning structure explicit.
 
-LLMs operate on probability-based mechanisms, leading to the following issues:
+When humans communicate with AI, they rely on implicit assumptions about how reasoning should proceed—what should be considered, in what order, and under which constraints. Natural language is effective at expressing intent, but poor at revealing the conceptual structure behind that intent.
 
-| Problem | Description |
-|---------|-------------|
-| **Omission** | Skipping important steps deemed "obvious" |
-| **Variability** | Producing different results for identical inputs |
-| **Boundary Ambiguity** | Unclear distinction between explanation and execution |
+As a result, AI systems may:
 
-### Example
+- Skip assumed reasoning steps
+- Collapse multiple concepts into a single interpretation
+- Apply hidden priorities or defaults without visibility
 
-Consider the following natural language prompt:
+These failures are not always incorrect—but they are unobservable.
 
-```
-Review this code, check for security vulnerabilities,
-analyze for performance issues, and provide your final opinion.
-```
+ALang addresses this gap by providing a way to declare reasoning structure directly:
 
-LLMs commonly:
-- Perform security review but **skip performance analysis**
-- Ignore order and **present final opinion first**
-- **Fail to connect** each step's reasoning to previous analyses
+- Thinking verbs make cognitive actions explicit
+- Concept nouns introduce named conceptual entities into the reasoning space
+- Anchors expose reference points and intermediate judgments
+- Resolutions surface dimensions that would otherwise remain implicit
 
-### Solution
+The goal of ALang is not to control or enforce AI behavior, but to make reasoning paths inspectable.
 
-ALang makes omission detectable by **explicitly structuring reasoning steps**.
+By separating what to think about from what output to produce, ALang allows humans and AI systems to share a clearer conceptual frame—where omissions, deviations, and alternative reasoning paths can be identified, compared, and discussed.
 
-| ALang is NOT | ALang IS |
-|--------------|----------|
-| An execution language | A reasoning flow specification language |
-| A workflow engine | An omission prevention language |
-| A rule enforcement DSL | A human-AI cognitive gap minimization language |
+---
+
+## Identity
+
+### What ALang IS
+
+- A language for **declaring reasoning structure**
+- A framework for **maximizing interpretability** between human expectations and AI behavior
+- A **reasoning signal system** that makes cognitive paths explicit
+- A **bridge** between natural language and structured thought
+
+### What ALang is NOT
+
+- An execution language
+- A replacement for programming languages
+- A guarantee of deterministic outputs
+- A behavioral enforcement mechanism
+
+---
+
+## Core Philosophy
+
+| Principle | Description |
+|-----------|-------------|
+| **Declarations, not commands** | All constructs declare intended reasoning, not required behavior |
+| **Observable, not enforced** | Omissions are not errors—they are visible incompleteness |
+| **Structure over outcome** | The goal is explicit reasoning paths, not guaranteed results |
+| **Separation of concerns** | "Complete reasoning" and "correct output" are distinct evaluations |
+
+ALang does not enforce that an AI will follow every declared step. It ensures that deviations and omissions become **observable**—enabling comparison, debugging, and accountability across reasoning paths.
 
 ---
 
 ## Concept-Oriented Programming (COP)
 
-ALang proposes a new paradigm called **Concept-Oriented Programming (COP)**.
-
-### Definition
-
-Concept-Oriented Programming is a paradigm where:
+COP is a paradigm where:
 
 - Programs describe **concepts**, not execution
 - Expressions introduce **intent and constraints**, not behavior
-- Meaning is derived from **structure + context**, not runtime semantics
-
-### Paradigm Comparison
+- Meaning derives from **structure + context**, not runtime semantics
 
 | Paradigm | Primary Concern |
 |----------|-----------------|
 | Imperative | How to execute |
 | Functional | How to transform |
 | Object-Oriented | How to encapsulate |
-| **Concept-Oriented (COP)** | **How to judge** |
-
-While traditional paradigms describe **computer behavior**, COP describes **the structure of reasoning**. ALang code is not executed—it provides a **conceptual map** that AI systems should reference when reasoning.
-
-### Design Goals
-
-| Goal | Description |
-|------|-------------|
-| No runtime dependency | ALang operates without an interpreter or compiler |
-| Model-agnostic interpretation | Not dependent on any specific AI model |
-| Minimal syntax | Minimizes learning overhead |
-| Maximal conceptual stability | Expressions must be clear and consistent |
-| Natural-language-first semantics | Understandable by humans and AI, not just machines |
-
-### Non-Goals
-
-What ALang is **NOT**:
-
-- **Code execution**: ALang is not executed. It is interpreted.
-- **Programming language replacement**: Does not compete with existing languages.
-- **Deterministic output enforcement**: Does not eliminate AI creativity.
-- **AI reasoning elimination**: Structures reasoning, does not replace it.
-
----
-
-## Core Concepts
-
-ALang consists of four elements:
-
-| Element | Role | Example |
-|---------|------|---------|
-| **Thinking Verbs** | Specify reasoning actions | `Analyze()`, `Decide()` |
-| **Concept Nouns** | Introduce conceptual entities | `Task.new()`, `User.new()` |
-| **Judgment Anchors** | Reference points for judgment results | `&result`, `&decision` |
-| **Meta Declarations** | Evaluated reasoning guidelines | `@meta Prioritize accuracy` |
-
-### Thinking Verbs
-
-Explicitly instruct the AI to **perform specific reasoning**.
-
-```alang
-Decide(...)    # Make a judgment
-Analyze(...)   # Perform analysis
-Review(...)    # Conduct review
-Validate(...)  # Perform validation
-```
-
-Standard verbs are not enforced. Users can freely define their own.
-
-### Concept Nouns
-
-Introduce **conceptual entities** into the judgment space.
-
-```alang
-Task.new(type="analysis")
-User.new(role="admin")
-Context.new(domain="finance")
-```
-
-### Judgment Anchors
-
-Reference points for **judgment results**. Use the `&` prefix.
-
-```alang
-# Declaration
-&result = Analyze(data)
-
-# Reference
-Decide(&result)
-Validate(&result.output)
-```
-
-Both declaration and reference use the `&` prefix.
-
-### Meta Declarations
-
-Elevate natural language descriptions to **evaluated constraints**.
-
-```alang
-@meta
-  Prioritize accuracy
-  Avoid unnecessary speculation
-
-@meta Act
-  External system call, should be minimized
-```
-
----
-
-## Syntax
-
-### Basic Syntax
-
-```alang
-# Meta declaration
-@meta
-  [natural language constraint]
-
-# Concept noun creation
-&name = ConceptNoun.new(property="value")
-
-# Thinking verb invocation
-ThinkingVerb(argument)
-
-# Store result in judgment anchor
-&anchor = ThinkingVerb(argument)
-
-# Reference judgment anchor
-AnotherVerb(&anchor)
-```
-
-### Control Flow
-
-ALang has no control constructs like `if`, `for`, `while`. All flow is expressed through **thinking verbs**.
-
-```alang
-# Conditional reasoning
-&condition = Evaluate(criteria)
-Branch(&condition,
-  then=Act(&task),
-  else=Skip(&task)
-)
-
-# Iterative reasoning
-&items = Collect(targets)
-Iterate(&items, action=Validate)
-```
-
----
-
-## Usage Guide
-
-### Recommended Writing Order
-
-1. **Meta declarations**: Define global constraints
-2. **Concept introduction**: Create necessary concept nouns
-3. **Reasoning structure**: Define flow with thinking verbs
-4. **Natural language request**: Add additional explanation if needed
-
-### Using with Natural Language
-
-ALang is designed to be used **alongside** natural language, not to replace it.
-
-```alang
-@meta
-  Prioritize user data security
-
-&user = User.new(role="customer")
-&request = Request.new(type="data_export")
-
-Validate(&user.permissions)
-Analyze(&request.scope)
-&approval = Decide(allow=&user.permitted)
-
-Based on the above analysis, determine whether to approve the data export request.
-```
-
-### Practical Patterns
-
-**Sequential Reasoning**
-```alang
-&step1 = Analyze(input)
-&step2 = Process(&step1)
-&step3 = Validate(&step2)
-```
-
-**Conditional Reasoning**
-```alang
-&condition = Evaluate(criteria)
-&result = Branch(&condition,
-  then=Act(&task),
-  else=Skip(&task)
-)
-```
-
-**Iterative Reasoning**
-```alang
-&items = Collect(targets)
-Iterate(&items, action=Validate)
-```
-
----
-
-## Comparison with Other Approaches
-
-| Approach | Characteristics | Difference from ALang |
-|----------|-----------------|----------------------|
-| Chain-of-Thought | Induces intermediate reasoning steps | Natural language based, no structural enforcement |
-| Tree-of-Thoughts | Branching exploration reasoning | Focused on search strategy, no omission prevention |
-| ReAct | Reasoning-action alternation | Execution-based; ALang is non-executable |
-
-**ALang's distinction**: Focuses on **whether reasoning was performed**, not reasoning quality.
-
----
-
-## Interpretation Model
-
-ALang is not executed—it is **interpreted**. When an AI system processes ALang, it follows this process:
-
-```
-1. Collect
-   - Gather all concept nouns
-   - Gather all meta declarations (constraints)
-
-2. Apply
-   - Apply collected constraints globally
-   - Identify relationships between concepts
-
-3. Interpret
-   - Interpret expressions within that conceptual space
-   - Follow the order and dependencies of thinking verbs
-```
-
-This process is not **compilation** or **execution**. It is a **cognitive framing** process where the AI structures its reasoning within the given conceptual context.
-
-### Interpretation Characteristics
-
-| Characteristic | Description |
-|----------------|-------------|
-| Non-deterministic | The same ALang code may be interpreted differently based on context |
-| Context-dependent | Constraints and concepts determine the scope of interpretation |
-| Collaborative | AI and humans construct meaning together |
+| **Concept-Oriented** | **How to reason** |
 
 ---
 
 ## Evaluation Model
 
-ALang evaluates based on **whether reasoning was performed**, not result quality.
+ALang evaluates **reasoning completeness**, not output correctness.
 
-### Evaluation Criteria
+The central question is: **Was the declared reasoning structure coherently traversed?**
 
 | Criterion | Question |
 |-----------|----------|
-| **Presence** | Were all thinking verbs performed? |
-| **Order** | Were they performed in the specified order? |
-| **Dependency** | Were dependencies respected? |
+| **Consideration** | Were all declared thinking steps addressed? |
+| **Consistency** | Was the reasoning flow internally coherent? |
+| **Coverage** | Were the specified dimensions engaged? |
+| **Visibility** | Are omissions or deviations identifiable? |
 
-### Evaluation Example
+What evaluation does NOT ask:
+- Was the output optimal?
+- Was every declaration strictly obeyed?
+- Did the AI use every resolved dimension?
+
+A response that traverses all declared steps but reaches an unexpected conclusion is **valid**.
+A response that skips declared steps without acknowledgment is **incomplete**—and that incompleteness is now **observable**.
+
+This enables:
+- Comparison of reasoning paths across different models
+- Identification of systematic omissions
+- Accountability in AI decision-making
+
+---
+
+## Design Goals
+
+| Goal | Description |
+|------|-------------|
+| No runtime | ALang is interpreted, not executed |
+| Model-agnostic | Not dependent on any specific AI model |
+| Minimal syntax | Low learning overhead |
+| Natural integration | Works alongside natural language prompts |
+
+---
+
+# Language Reference
+
+## Core Elements
+
+| Element | Syntax | Purpose |
+|---------|--------|---------|
+| Thinking Verb | `Analyze(...)` | Declares a cognitive action |
+| Concept Noun | `Task.new(...)` | Introduces a conceptual entity |
+| Anchor | `&name` | Names a reference point for reasoning |
+| Meta Declaration | `@meta` | Defines global reasoning constraints |
+
+---
+
+## Thinking Verbs
+
+Thinking verbs declare **cognitive actions**, not control flow.
 
 ```alang
-&a = Analyze(input)
-&d = Decide(&a)
-&r = Act(&d)
+Analyze(...)   # Examine and break down
+Review(...)    # Evaluate against criteria
+Decide(...)    # Make a judgment
+Apply(...)     # Use in context
+Validate(...)  # Check consistency
 ```
 
-- **Presence**: Were Analyze, Decide, and Act all performed?
-- **Order**: Was the order Analyze → Decide → Act?
-- **Dependency**: Did Decide use `&a` and Act use `&d`?
+There is no fixed list. Users define verbs that match their reasoning needs.
+
+### Mapping from Traditional Constructs
+
+| Traditional | ALang Equivalent |
+|-------------|------------------|
+| `if/else` | `Branch(condition, then=..., else=...)` |
+| `for/foreach` | `Apply(&items -> &item) { ... }` |
+| `switch/case` | `Decide(based_on=..., options=[...])` |
+
+These mappings are not required. They clarify that ALang expresses reasoning differently.
 
 ---
 
-## Roadmap
+## Concept Nouns
 
-### Current Limitations
+Concept nouns introduce **conceptual entities** into the reasoning space.
 
-- ALang specifies reasoning structure but cannot technically enforce AI compliance
-- Automated evaluation tools not yet developed
-- LLM ALang interpretation capability may vary by model
+```alang
+Task.new(type="analysis")
+User.new(role="admin")
+Context.new(domain="finance")
+Input.new(type="source_code")
+```
 
-### Future Plans
-
-- [ ] Develop automated ALang compliance verification tools
-- [ ] Conduct comparative experiments across various LLMs
-- [ ] Build domain-specific pattern libraries
+Concept nouns are not objects in the OOP sense. They are named concepts for the AI to recognize and reason about.
 
 ---
 
-## Glossary
+## Anchors
 
-| Term | Definition |
-|------|------------|
-| **Thinking** | Individual cognitive acts such as analysis, comparison, validation |
-| **Judgment** | The comprehensive result of multiple thinking acts |
-| **Omission** | Not performing a specified thinking step |
-| **COP** | Concept-Oriented Programming |
-| **Interpretation** | The process of transforming ALang code into conceptual context |
-| **Concept Space** | The scope of reasoning defined by constraints and concepts |
+Anchors are prefixed with `&`. They name reference points in the reasoning space.
+
+```alang
+&analysis = Analyze(&text)
+&decision = Decide(based_on=&analysis)
+```
+
+Both declaration and reference use the `&` prefix.
+
+### Binding (`=`)
+
+The `=` operator binds the **outcome** of a thinking verb to an anchor.
+
+```alang
+&result = Analyze(&data)
+```
+
+Binding names a judgment outcome for later reference.
+
+### Resolution (`->`)
+
+The resolution operator `->` declares how an anchor **may be interpreted or decomposed**.
+
+```alang
+&result = Analyze(&text -> (&topic, &sentiment))
+```
+
+1. `&text` is viewed through the dimensions `topic` and `sentiment`
+2. `Analyze` uses this resolved view as input
+3. The outcome is bound to `&result`
+4. The resolved dimensions may or may not appear explicitly in the output
+
+| Property | Description |
+|----------|-------------|
+| Applies to anchors | Resolution describes anchor interpretation, not verb behavior |
+| Does not create results | Resolution expands the reasoning space; binding captures results |
+| Declared, not required | Unused resolutions are observable, not errors |
+| Expands, not constrains | Resolution surfaces dimensions to consider, not limits |
+
+### Multiple Parameters
+
+```alang
+Analyze(
+    &text -> (&topic, &sentiment),
+    &context -> (&domain, &tone)
+)
+```
+
+Each anchor carries its own resolution.
+
+### Collection Decomposition
+
+```alang
+Apply(&items -> &item) {
+    Review(&item)
+}
+```
+
+- `&item` is a resolved view of `&items`
+- No implicit variables or hidden state
+
+---
+
+## Meta Declarations
+
+Meta declarations define constraints that apply globally to reasoning.
+
+```alang
+@meta
+  Prioritize accuracy over speed
+  Avoid speculation without evidence
+```
+
+Targeted meta declarations apply to specific constructs:
+
+```alang
+@meta Apply
+  External operations should be minimized
+```
+
+---
+
+## Examples
+
+### Text Analysis
+
+```alang
+@meta
+  Prioritize evidence-based reasoning
+
+&text = Input.new(type="article")
+
+&analysis = Analyze(&text -> (&claims, &evidence))
+&assessment = Review(&analysis, criteria="logical_consistency")
+&conclusion = Decide(based_on=&assessment)
+
+Summarize(&conclusion)
+```
+
+### Multi-item Processing
+
+```alang
+&documents = Input.new(type="document_list")
+
+Apply(&documents -> &doc) {
+    &summary = Analyze(&doc -> (&main_points, &context))
+    Validate(&summary, against=&doc)
+}
+
+Decide(based_on=&documents)
+```
 
 ---
 

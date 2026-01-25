@@ -2,8 +2,6 @@
 
 > A concept-oriented language for shaping AI reasoning
 
----
-
 ## What is ALang?
 
 **ALang** is a domain-specific language based on **Concept-Oriented Programming (COP)**. It provides a declared reasoning structure that shapes how AI systems approach cognitive tasks.
@@ -11,8 +9,6 @@
 > In ALang, every construct exists to shape reasoning, not to enforce execution.
 
 ALang is not a programming language. It is a **reasoning specification language**—a way to declare what cognitive steps should be traversed, making omissions and deviations observable rather than silent.
-
----
 
 ## Purpose
 
@@ -39,15 +35,11 @@ The goal of ALang is not to control or enforce AI behavior, but to make reasonin
 
 By separating what to think about from what output to produce, ALang allows humans and AI systems to share a clearer conceptual frame—where omissions, deviations, and alternative reasoning paths can be identified, compared, and discussed.
 
----
-
 ## Identity
 
 ALang occupies a unique position: it is neither a programming language that controls execution, nor a prompt template that suggests behavior. It is a **structural declaration layer** that sits between human intent and AI reasoning—making the conceptual frame explicit without dictating outcomes.
 
 Where natural language leaves reasoning implicit, ALang makes it visible. Where execution languages demand compliance, ALang invites inspection.
-
----
 
 ## Core Philosophy
 
@@ -60,8 +52,6 @@ Where natural language leaves reasoning implicit, ALang makes it visible. Where 
 
 ALang does not enforce that an AI will follow every declared step. It ensures that deviations and omissions become **observable**—enabling comparison, debugging, and accountability across reasoning paths.
 
----
-
 ## Concept-Oriented Programming (COP)
 
 **Concept-Oriented Programming (COP)** is the paradigm underlying ALang. COP is grounded in the philosophy that programs describe **concepts**, not execution procedures.
@@ -69,8 +59,6 @@ ALang does not enforce that an AI will follow every declared step. It ensures th
 In COP, expressions introduce **intent and constraints** rather than commanding behavior. Meaning derives from the combination of **structure and context**, not runtime semantics. This means code expresses "what to think about" rather than "what to do."
 
 COP treats the reasoning process itself as a first-class citizen. It tracks **cognitive paths**—which concepts were considered, which judgments were made, and which contexts were applied—making all of these explicit and inspectable.
-
----
 
 ## Evaluation Model
 
@@ -98,8 +86,6 @@ This enables:
 - Identification of systematic omissions
 - Accountability in AI decision-making
 
----
-
 ## Design Goals
 
 | Goal | Description |
@@ -108,8 +94,6 @@ This enables:
 | Model-agnostic | Not dependent on any specific AI model |
 | Minimal syntax | Low learning overhead |
 | Natural integration | Works alongside natural language prompts |
-
----
 
 # Language Reference
 
@@ -121,8 +105,6 @@ This enables:
 | Concept Noun | `Task.new(...)` | Introduces a conceptual entity |
 | Anchor | `&name` | Names a reference point for reasoning |
 | Meta Declaration | `@meta` | Defines global reasoning constraints |
-
----
 
 ## Thinking Verbs
 
@@ -138,8 +120,6 @@ Validate(...)  # Check consistency
 
 There is no fixed list. Users define verbs that match their reasoning needs.
 
----
-
 ## Concept Nouns
 
 Concept nouns introduce **conceptual entities** into the reasoning space.
@@ -152,8 +132,6 @@ Input.new(type="source_code")
 ```
 
 Concept nouns are named conceptual entities that AI recognizes and reasons about within the declared structure.
-
----
 
 ## Anchors
 
@@ -218,8 +196,6 @@ Apply(&items -> &item) {
 - `&item` is a resolved view of `&items`
 - No implicit variables or hidden state
 
----
-
 ## Meta Declarations
 
 Meta declarations define constraints that apply globally to reasoning.
@@ -236,8 +212,6 @@ Targeted meta declarations apply to specific constructs:
 @meta Apply
   External operations should be minimized
 ```
-
----
 
 ## Examples
 
@@ -268,8 +242,6 @@ Apply(&documents -> &doc) {
 
 Decide(based_on=&documents)
 ```
-
----
 
 ## License
 

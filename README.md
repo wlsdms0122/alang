@@ -43,19 +43,9 @@ By separating what to think about from what output to produce, ALang allows huma
 
 ## Identity
 
-### What ALang IS
+ALang occupies a unique position: it is neither a programming language that controls execution, nor a prompt template that suggests behavior. It is a **structural declaration layer** that sits between human intent and AI reasoning—making the conceptual frame explicit without dictating outcomes.
 
-- A language for **declaring reasoning structure**
-- A framework for **maximizing interpretability** between human expectations and AI behavior
-- A **reasoning signal system** that makes cognitive paths explicit
-- A **bridge** between natural language and structured thought
-
-### What ALang is NOT
-
-- An execution language
-- A replacement for programming languages
-- A guarantee of deterministic outputs
-- A behavioral enforcement mechanism
+Where natural language leaves reasoning implicit, ALang makes it visible. Where execution languages demand compliance, ALang invites inspection.
 
 ---
 
@@ -74,18 +64,11 @@ ALang does not enforce that an AI will follow every declared step. It ensures th
 
 ## Concept-Oriented Programming (COP)
 
-COP is a paradigm where:
+**Concept-Oriented Programming (COP)** is the paradigm underlying ALang. COP is grounded in the philosophy that programs describe **concepts**, not execution procedures.
 
-- Programs describe **concepts**, not execution
-- Expressions introduce **intent and constraints**, not behavior
-- Meaning derives from **structure + context**, not runtime semantics
+In COP, expressions introduce **intent and constraints** rather than commanding behavior. Meaning derives from the combination of **structure and context**, not runtime semantics. This means code expresses "what to think about" rather than "what to do."
 
-| Paradigm | Primary Concern |
-|----------|-----------------|
-| Imperative | How to execute |
-| Functional | How to transform |
-| Object-Oriented | How to encapsulate |
-| **Concept-Oriented** | **How to reason** |
+COP treats the reasoning process itself as a first-class citizen. It tracks **cognitive paths**—which concepts were considered, which judgments were made, and which contexts were applied—making all of these explicit and inspectable.
 
 ---
 
@@ -155,16 +138,6 @@ Validate(...)  # Check consistency
 
 There is no fixed list. Users define verbs that match their reasoning needs.
 
-### Mapping from Traditional Constructs
-
-| Traditional | ALang Equivalent |
-|-------------|------------------|
-| `if/else` | `Branch(condition, then=..., else=...)` |
-| `for/foreach` | `Apply(&items -> &item) { ... }` |
-| `switch/case` | `Decide(based_on=..., options=[...])` |
-
-These mappings are not required. They clarify that ALang expresses reasoning differently.
-
 ---
 
 ## Concept Nouns
@@ -178,7 +151,7 @@ Context.new(domain="finance")
 Input.new(type="source_code")
 ```
 
-Concept nouns are not objects in the OOP sense. They are named concepts for the AI to recognize and reason about.
+Concept nouns are named conceptual entities that AI recognizes and reasons about within the declared structure.
 
 ---
 
@@ -300,4 +273,4 @@ Decide(based_on=&documents)
 
 ## License
 
-MIT License
+This document and the ALang language specification are distributed under the MIT License.
